@@ -170,8 +170,18 @@ figure{margin-top:14px}figure img{display:block;width:100%;height:auto;border-ra
 <p style="margin-top:8px;font-size:15px">Km đo trên đường sông giản lược nên ngắn hơn chiều dài công bố 243 km của sông. Địa hình lấy trung bình ô khoảng 1 km, đỉnh núi vì vậy thấp hơn thực tế.</p>
 <h3>Nguồn tài liệu</h3><ul class="src" id="srcs"></ul></section>
 </div></div></div>
+<script>
+/* Bắt lỗi khởi động: nói rõ lỗi và cho tải lại sạch, thay vì đứng yên ở màn hình chờ */
+window.KCFIX=function(){var go=function(){location.replace(location.pathname+'?r='+Date.now())},p=[];try{if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
+try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}Promise.all(p).then(go,go);setTimeout(go,3000)};
+(function(){var log=[];function show(){var l=document.getElementById('load');if(!l||window.KC)return;var v=(navigator.userAgent.match(/OS (\d+[_\d]*) like|Android [\d.]+|Chrome\/\d+/)||['?'])[0];l.style.zIndex=9;
+l.innerHTML='<strong>Ứng dụng chưa khởi động được</strong><span id="lerr" style="font-size:14px;overflow-wrap:anywhere"></span><button onclick="KCFIX()" style="min-height:48px;border:0;border-radius:9px;background:#0f4a3c;color:#fff;font-weight:700;padding:0 16px">Tải lại từ đầu</button><span style="font-size:14px">Nếu vẫn lỗi, chụp màn hình này gửi lại.</span>';document.getElementById('lerr').textContent=(log.slice(0,3).join(' | ')||'Quá thời gian chờ')+' ['+v+']'}
+addEventListener('error',function(e){if(window.KC)return;var t=e.target,s=t&&t.tagName==='SCRIPT';if(!s&&!e.message)return;log.push(s?'Không tải được '+t.src.split('/').pop():e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')');
+if(s){try{if(!sessionStorage.getItem('kcfix')){sessionStorage.setItem('kcfix',1);if(!window.claude){KCFIX();return}}}catch(x){}}show()},true);
+addEventListener('load',function(){setTimeout(show,6000)})})();
+</script>
 <script src="three.min.js"></script>
 <script src="OrbitControls.js"></script>
 <script src="data.js"></script><script src="app.js"></script><script src="gps.js"></script>
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>{const n=navigator.serviceWorker,had=!!n.controller;n.addEventListener("controllerchange",()=>{if(had&&!(window.KC&&KC.G&&KC.G.on))location.reload()});n.register("sw.js",{updateViaCache:"none"}).catch(()=>{})})</script>
 </body></html>
